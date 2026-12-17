@@ -1,4 +1,4 @@
-import { API, LoginCheckAPI } from 'utils/api';
+import { API, BootstrapAPI } from 'utils/api';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { LOGIN, SET_USER_GROUP } from 'store/actions';
@@ -152,7 +152,7 @@ const useLogin = () => {
 
   const loadUser = useCallback(async () => {
     try {
-      const res = await LoginCheckAPI.get('/api/user/self');
+      const res = await BootstrapAPI.get('/api/user/self');
       const { success, data } = res.data;
       if (success) {
         dispatch({ type: LOGIN, payload: data });
@@ -168,19 +168,17 @@ const useLogin = () => {
     }
   }, [dispatch]);
 
-  const loadUserGroup = useCallback(() => {
+  const loadUserGroup = useCallback(async () => {
     try {
-      API.get('/api/user_group_map').then((res) => {
-        const { success, data } = res.data;
-        if (success) {
-          dispatch({ type: SET_USER_GROUP, payload: data });
-        }
-      });
+      const res = await BootstrapAPI.get('/api/user_group_map');
+      const { success, data } = res.data;
+      if (success) {
+        dispatch({ type: SET_USER_GROUP, payload: data });
+      }
     } catch (error) {
-      console.error(error);
+      console.error('Failed to load user groups', error.message);
     }
-    return [];
-  }, []);
+  }, [dispatch]);
 
   return { login, logout, githubLogin, wechatLogin, larkLogin, oidcLogin, linuxDoLogin, loadUser, loadUserGroup };
 };

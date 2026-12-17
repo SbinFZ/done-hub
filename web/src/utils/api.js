@@ -26,8 +26,7 @@ API.interceptors.response.use(
   }
 );
 
-export const LoginCheckAPI = axios.create({
-  // ... 其他代码 ...
-
+// 启动请求自行处理错误（包括未登录的 401），保留 Axios 原始的拒绝状态。
+export const BootstrapAPI = axios.create({
   baseURL: import.meta.env.VITE_APP_SERVER || '/'
 });

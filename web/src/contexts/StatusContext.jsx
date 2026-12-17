@@ -1,5 +1,5 @@
 import { useEffect, useCallback, createContext } from 'react';
-import { API } from 'utils/api';
+import { BootstrapAPI } from 'utils/api';
 import { showNotice, showError } from 'utils/common';
 import { SET_SITE_INFO, SET_MODEL_OWNEDBY } from 'store/actions';
 import { useDispatch } from 'react-redux';
@@ -17,7 +17,7 @@ const StatusProvider = ({ children }) => {
     let system_name = '';
     let analytics_code = '';
     try {
-      const res = await API.get('/api/status');
+      const res = await BootstrapAPI.get('/api/status');
       const { success, data } = res.data;
       if (success) {
         if (!data.chat_link) {
@@ -83,13 +83,13 @@ const StatusProvider = ({ children }) => {
 
   const loadOwnedby = useCallback(async () => {
     try {
-      const res = await API.get('/api/model_ownedby');
+      const res = await BootstrapAPI.get('/api/model_ownedby/');
       const { success, data } = res.data;
       if (success) {
         dispatch({ type: SET_MODEL_OWNEDBY, payload: data });
       }
     } catch (error) {
-      showError(error.message);
+      showError(error.response?.data?.message || error.message);
     }
   }, [dispatch]);
 
